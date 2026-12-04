@@ -1,0 +1,260 @@
+* {
+  margin: 0;
+  padding: 0;
+
+  font-family:
+    Atlas Grotesk TF,
+    Ubuntu,
+    Roboto,
+    sans-serif;
+}
+nav {
+  background-color: aliceblue;
+  display: grid;
+
+  grid-template-columns: 3fr 1fr 1fr;
+  gap: 5px;
+
+  align-items: center;
+}
+nav a {
+  background-color: rgb(249, 251, 252);
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid black;
+
+  font-weight: bolder;
+  color: black;
+  text-decoration: none;
+  font-size: large;
+
+  width: max-content;
+}
+nav a:hover {
+  color: green;
+}
+nav img {
+  width: 80px;
+}
+hr {
+  color: red;
+}
+
+main {
+  /*  */
+  background-image: url(imgs/image.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: right center;
+  /* tive que pesquisar */
+  padding: 50px 0px 50px 20px;
+}
+
+.card-doacao {
+  background-color: rgba(245, 245, 245, 0.897);
+  width: 42%;
+  height: 500px;
+
+  border-radius: 5px;
+}
+.card-doacao h1 {
+  padding-top: 10px;
+  font-size: 1.75em;
+}
+.card-doacao h2 {
+  font-size: 1.25em;
+  font-weight: 100;
+  margin-bottom: 12px;
+}
+.card-doacao-info {
+  margin: 0 auto;
+}
+.card-doacao-info h1 {
+  width: 400px;
+  text-align: left;
+  margin: auto;
+}
+.card-doacao-info {
+  width: 400px;
+}
+.card-opcao-doacao {
+  display: grid;
+  grid-template-columns: repeat(2, 2fr);
+  gap: 50px;
+
+  padding: 40px;
+}
+.card-opcao-doacao a {
+  text-decoration: none;
+  color: black;
+}
+
+.card-opcao-doacao div {
+  border: 1px solid grey;
+
+  border-radius: 6px;
+  padding: 5px;
+}
+.card-opcao-doacao h3 {
+  font-size: medium;
+  font-weight: 100;
+}
+.card-opcao-doacao div:hover {
+  border: 1px solid red;
+
+  cursor: pointer;
+}
+
+/* pesquisei pra ver como isso fucionava e acabei achando , me deparei com um problema que foi diferenciar o  ,  e o  +  Inicialmente achei que não tinha diferença mas na realidade tem muita , o virgula ele separa os seletores independentes que recebem o mesmo estilo ou seja aqui se fosse um virgula tudo que fosse div teria borda 2px solid red , e quando coloco o + ele meio que cria uma relação com o input fazendo com que só o div selecionado pelo input seja afetado */
+.card-opcao-doacao input:checked + div {
+  border: 2px solid red;
+}
+/* com display none nao aparece a mensagem do required */
+/* vou deixar assim mesmo */
+input {
+  display: none;
+}
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  width: 400px;
+  height: 40px;
+
+  border: none;
+  border-radius: 6px;
+
+  background-color: red;
+  color: white;
+}
+button:hover {
+  cursor: pointer;
+  background-color: rgb(180, 1, 1);
+}
+
+.card-opcao-doacao p {
+  color: red;
+  font-size: 2em;
+  font-weight: bolder;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
+}
+
+.sec-info {
+  margin: 50px;
+}
+.sec-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 90px;
+  margin-top: 20px;
+}
+.sec-info h1 {
+  text-align: center;
+  font-size: 2.6em;
+}
+.sec-info-grid p {
+  text-align: justify;
+  font-size: 1.43em;
+}
+.sec-info-grid img {
+  width: 500px;
+  border-radius: 12px;
+}
+
+footer {
+  display: flex;
+  background-color: aliceblue;
+
+  align-items: center;
+}
+footer img {
+  width: 50px;
+}
+
+/* ===================== RESPONSIVIDADE ===================== */
+
+/* Tablet e telas menores (até 768px) */
+@media (max-width: 836px) {
+  /* card de doação ocupa quase a tela toda e cresce conforme o conteúdo */
+  main {
+    padding: 30px 0;
+  }
+  .card-doacao {
+    width: 90%;
+    height: auto;
+    margin: 0 auto;
+    padding-bottom: 20px;
+  }
+
+  /* tira as larguras fixas de 400px */
+  .card-doacao-info,
+  .card-doacao-info h1 {
+    width: 100%;
+    max-width: 400px;
+  }
+  button {
+    width: 90%;
+    max-width: 400px;
+  }
+
+  .card-opcao-doacao {
+    gap: 20px;
+    padding: 20px;
+  }
+
+  /* seção de texto: uma coluna só, com a imagem embaixo */
+  .sec-info {
+    margin: 30px 20px;
+  }
+  .sec-info h1 {
+    font-size: 2em;
+  }
+  .sec-info-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .sec-info-grid p {
+    font-size: 1.2em;
+  }
+  .sec-info-grid img {
+    width: 100%;
+  }
+}
+
+/* Celular (até 480px) */
+@media (max-width: 480px) {
+  /* menu: logo + 2 links lado a lado, menores */
+  nav {
+    grid-template-columns: auto 1fr 1fr;
+  }
+  nav img {
+    width: 50px;
+  }
+  nav a {
+    padding: 8px;
+    font-size: medium;
+    width: auto;
+    text-align: center;
+  }
+
+  /* opções de valor: uma embaixo da outra */
+  .card-opcao-doacao {
+    grid-template-columns: 1fr;
+  }
+
+  .sec-info-grid p {
+    font-size: 1.05em;
+  }
+}
