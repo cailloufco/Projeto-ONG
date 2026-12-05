@@ -1,89 +1,129 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Projeto Recomeço</title>
-    <link rel="shortcut icon" href="imgs/favicon.png" type="image/x-icon" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="imgs/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <nav>
-      <img src="imgs/favicon.png" alt="" />
-      <a href="#" target="_self" rel="noopener noreferrer">Menu inicial</a>
-      <a href="sobre_nos/index.html" target="_self" rel="noopener noreferrer">Sobre nós</a>
-    </nav>
-    <hr />
+    <header class="topo">
+      <nav class="nav" aria-label="Menu principal">
+        <a class="logo" href="index.html">
+          <img src="imgs/favicon.png" alt="Logo do Projeto Recomeço" />
+          <span>Projeto Recomeço</span>
+        </a>
+        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">&#9776;</button>
+        <ul class="menu" id="menu">
+          <li><a href="index.html" aria-current="page">Menu inicial</a></li>
+          <li><a href="sobre_nos/index.html">Sobre nós</a></li>
+          <li><a href="voluntario/index.html">Seja voluntário</a></li>
+        </ul>
+      </nav>
+    </header>
 
     <main>
-      <div class="card-doacao">
-        <div class="card-doacao-info">
+      <section class="hero">
+        <div class="card-doacao">
           <h1>Doe agora</h1>
-          <h2>Escolha o tipo de doação que deseja realizar</h2>
+          <h2>Escolha um valor ou digite o quanto deseja doar</h2>
+          <form id="form-doacao" novalidate>
+            <div class="opcoes-doacao">
+              <label class="opcao">
+                <input class="sr-only" type="radio" name="valor" value="25" />
+                <div><h3>Faça sua doação</h3><p>R$25</p></div>
+              </label>
+              <label class="opcao">
+                <input class="sr-only" type="radio" name="valor" value="50" />
+                <div><h3>Faça sua doação</h3><p>R$50</p></div>
+              </label>
+              <label class="opcao">
+                <input class="sr-only" type="radio" name="valor" value="75" />
+                <div><h3>Faça sua doação</h3><p>R$75</p></div>
+              </label>
+              <label class="opcao">
+                <input class="sr-only" type="radio" name="valor" value="100" />
+                <div><h3>Faça sua doação</h3><p>R$100</p></div>
+              </label>
+            </div>
+            <div class="campo">
+              <label for="outro-valor">Ou outro valor (R$)</label>
+              <input type="number" id="outro-valor" min="1" step="1" placeholder="Ex.: 40" />
+            </div>
+            <button class="btn" type="submit">Realizar doação</button>
+            <p class="msg" id="msg-doacao" role="status"></p>
+          </form>
         </div>
-        <form action="" class="formulario">
-          <section class="card-opcao-doacao">
-            <label class="opcao">
-              <input type="radio" name="valor" value="25" required />
-              <div>
-                <h3>Faça sua doação</h3>
-                <p>R$25</p>
+      </section>
+
+      <section class="fundo-claro">
+        <div class="secao">
+          <h2>Sua doação pelo mundo</h2>
+          <p class="secao-sub">Veja quanto ela valeria em dólar ou euro e qual o impacto no dia a dia da ONG.</p>
+          <div class="conversor">
+            <div class="conversor-linha">
+              <div class="campo">
+                <label for="valor-brl">Valor em reais (R$)</label>
+                <input type="number" id="valor-brl" min="0" step="0.01" placeholder="Ex.: 50" />
               </div>
-            </label>
-            <label class="opcao">
-              <input type="radio" name="valor" value="50" required />
-              <div>
-                <h3>Faça sua doação</h3>
-                <p>R$50</p>
+              <div class="campo">
+                <label for="moeda">Converter para</label>
+                <select id="moeda">
+                  <option value="USD">Dólar (USD)</option>
+                  <option value="EUR">Euro (EUR)</option>
+                </select>
               </div>
-            </label>
-            <label class="opcao">
-              <input type="radio" name="valor" value="75" required />
-              <div>
-                <h3>Faça sua doação</h3>
-                <p>R$75</p>
-              </div>
-            </label>
-            <label class="opcao">
-              <input type="radio" name="valor" value="100" required />
-              <div>
-                <h3>Faça sua doação</h3>
-                <p>R$100</p>
-              </div>
-            </label>
-          </section>
-          <button type="submit">Realizar doação</button>
-        </form>
-      </div>
+            </div>
+            <div class="resultado" aria-live="polite">
+              <span class="valor-convertido" id="valor-convertido">---</span>
+              <span class="impacto" id="impacto">Digite um valor para ver o impacto da doação.</span>
+            </div>
+            <p class="cotacao-info" id="cotacao-info">Carregando cotação...</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="secao">
+        <h1>Dê uma nova chance a quem precisa de um lar</h1>
+        <div class="sec-info-grid">
+          <p>
+            Todos os dias, cães e gatos são abandonados e enfrentam situações de
+            fome, doenças e falta de cuidados.
+            <a href="sobre_nos/index.html"><b>O Projeto Recomeço</b></a>
+            atua no resgate e acolhimento desses animais, oferecendo alimentação,
+            atendimento veterinário, proteção e todo o cuidado necessário até que
+            encontrem um novo lar. Com sua doação, você ajuda a garantir que mais
+            animais recebam os cuidados que precisam e tenham a oportunidade de
+            começar uma nova história.<b>
+              Faça parte dessa transformação e ajude a dar um recomeço a quem mais
+              precisa.</b>
+          </p>
+          <img src="imgs/img2.jpg" alt="Cachorrinho sorrindo em uma cadeira de rodas com a palavra adopt" />
+        </div>
+      </section>
+
+      <section class="fundo-claro">
+        <div class="secao">
+          <h2>Onde estamos</h2>
+          <p class="secao-sub">Venha nos conhecer e conhecer os animais que esperam por um lar.</p>
+          <div id="mapa" aria-label="Mapa com a localização da ONG"></div>
+          <p class="mapa-endereco">Rua Exemplo, 123 - Centro, Cajazeiras - PB (endereço fictício)</p>
+        </div>
+      </section>
     </main>
 
-    <section class="sec-info">
-      <h1>Dê uma nova chance a quem precisa de um lar</h1>
-      <div class="sec-info-grid">
-        <p>
-          Todos os dias, cães e gatos são abandonados e enfrentam situações de
-          fome, doenças e falta de cuidados.
-          <a href="#" target="_self" rel="noopener noreferrer"
-            ><b>O Projeto Recomeço</b></a
-          >
-          atua no resgate e acolhimento desses animais, oferecendo alimentação,
-          atendimento veterinário, proteção e todo o cuidado necessário até que
-          encontrem um novo lar. Com sua doação, você ajuda a garantir que mais
-          animais recebam os cuidados que precisam e tenham a oportunidade de
-          começar uma nova história.<b>
-            Faça parte dessa transformação e ajude a dar um recomeço a quem mais
-            precisa.</b
-          >
-        </p>
-        <img src="imgs/img2.jpg" alt="" />
-      </div>
-    </section>
-    <hr />
     <footer>
       <img src="imgs/favicon.png" alt="" />
       &copy;2026 Projeto Recomeço
     </footer>
 
-    <script src="script.js"></script>
+    <button id="btn-topo" aria-label="Voltar ao topo">&uarr;</button>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/doacao.js"></script>
+    <script src="js/mapa.js"></script>
   </body>
 </html>

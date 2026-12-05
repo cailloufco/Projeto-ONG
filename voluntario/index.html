@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seja voluntário | Projeto Recomeço</title>
+    <link rel="icon" href="../imgs/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <header class="topo">
+      <nav class="nav" aria-label="Menu principal">
+        <a class="logo" href="../index.html">
+          <img src="../imgs/favicon.png" alt="Logo do Projeto Recomeço" />
+          <span>Projeto Recomeço</span>
+        </a>
+        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">&#9776;</button>
+        <ul class="menu" id="menu">
+          <li><a href="../index.html">Menu inicial</a></li>
+          <li><a href="../sobre_nos/index.html">Sobre nós</a></li>
+          <li><a href="index.html" aria-current="page">Seja voluntário</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="secao">
+      <h1>Seja um voluntário</h1>
+      <p class="secao-sub">Preencha o formulário e entraremos em contato.</p>
+
+      <form id="form-voluntario" class="form-voluntario" novalidate>
+        <fieldset>
+          <legend>Dados pessoais</legend>
+          <div class="campo">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" autocomplete="name" />
+            <span class="erro-campo" id="erro-nome"></span>
+          </div>
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" autocomplete="email" />
+            <span class="erro-campo" id="erro-email"></span>
+          </div>
+          <div class="campo">
+            <label for="telefone">Telefone / WhatsApp</label>
+            <input type="tel" id="telefone" placeholder="(83) 99999-9999" inputmode="numeric" />
+            <span class="erro-campo" id="erro-telefone"></span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Endereço</legend>
+          <div class="campo">
+            <label for="cep">CEP</label>
+            <input type="text" id="cep" placeholder="00000-000" inputmode="numeric" />
+            <span class="erro-campo" id="erro-cep"></span>
+            <span class="dica" id="status-cep">Digite o CEP e preenchemos o endereço para você.</span>
+          </div>
+          <div class="linha-endereco">
+            <div class="campo">
+              <label for="rua">Rua</label>
+              <input type="text" id="rua" />
+              <span class="erro-campo" id="erro-rua"></span>
+            </div>
+            <div class="campo">
+              <label for="numero">Número</label>
+              <input type="text" id="numero" />
+              <span class="erro-campo" id="erro-numero"></span>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="bairro">Bairro</label>
+            <input type="text" id="bairro" />
+            <span class="erro-campo" id="erro-bairro"></span>
+          </div>
+          <div class="linha-endereco">
+            <div class="campo">
+              <label for="cidade">Cidade</label>
+              <input type="text" id="cidade" />
+              <span class="erro-campo" id="erro-cidade"></span>
+            </div>
+            <div class="campo">
+              <label for="uf">UF</label>
+              <input type="text" id="uf" maxlength="2" />
+              <span class="erro-campo" id="erro-uf"></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Acesso e disponibilidade</legend>
+          <div class="linha-2">
+            <div class="campo">
+              <label for="senha">Senha</label>
+              <input type="password" id="senha" autocomplete="new-password" />
+              <span class="erro-campo" id="erro-senha"></span>
+            </div>
+            <div class="campo">
+              <label for="confirmar">Confirmar senha</label>
+              <input type="password" id="confirmar" autocomplete="new-password" />
+              <span class="erro-campo" id="erro-confirmar"></span>
+            </div>
+          </div>
+          <p class="dica">A senha precisa ter no mínimo 8 caracteres, com letras e números.</p>
+          <div class="campo" style="margin-top: 14px">
+            <label for="disponibilidade">Quando você pode ajudar?</label>
+            <select id="disponibilidade">
+              <option value="">Selecione...</option>
+              <option value="semana">Durante a semana</option>
+              <option value="fds">Fins de semana</option>
+              <option value="flexivel">Horário flexível</option>
+            </select>
+            <span class="erro-campo" id="erro-disponibilidade"></span>
+          </div>
+          <div class="campo checkbox-termos">
+            <label>
+              <input type="checkbox" id="termos" />
+              Concordo em ser contatado pela ONG sobre atividades de voluntariado.
+            </label>
+            <span class="erro-campo" id="erro-termos"></span>
+          </div>
+        </fieldset>
+
+        <button class="btn btn-verde" type="submit">Quero ser voluntário</button>
+        <p class="msg" id="msg-voluntario" role="status"></p>
+      </form>
+    </main>
+
+    <footer>
+      <img src="../imgs/favicon.png" alt="" />
+      &copy;2026 Projeto Recomeço
+    </footer>
+
+    <button id="btn-topo" aria-label="Voltar ao topo">&uarr;</button>
+    <script src="../js/main.js"></script>
+    <script src="../js/voluntario.js"></script>
+  </body>
+</html>

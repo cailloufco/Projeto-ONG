@@ -4,30 +4,38 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sobre nós | Projeto Recomeço</title>
-    <link rel="icon" href="imgs/favicon.png" type="image/png" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="../imgs/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="../css/style.css" />
   </head>
   <body>
-    <nav>
-      <img src="../imgs/favicon.png" alt="" />
-      <a href="../index.html">Menu inicial</a>
-      <a href="#">Sobre nós</a>
-    </nav>
-    <hr />
+    <header class="topo">
+      <nav class="nav" aria-label="Menu principal">
+        <a class="logo" href="../index.html">
+          <img src="../imgs/favicon.png" alt="Logo do Projeto Recomeço" />
+          <span>Projeto Recomeço</span>
+        </a>
+        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">&#9776;</button>
+        <ul class="menu" id="menu">
+          <li><a href="../index.html">Menu inicial</a></li>
+          <li><a href="index.html" aria-current="page">Sobre nós</a></li>
+          <li><a href="../voluntario/index.html">Seja voluntário</a></li>
+        </ul>
+      </nav>
+    </header>
 
-    <main class="sobre">
+    <main class="secao">
       <h1>Sobre nós</h1>
-      <p class="sobre-ini">
-        O Projeto Recomeço é uma ONG de proteção animal que dá uma nova chance
-        a cães e gatos abandonados.
+      <p class="secao-sub">
+        O Projeto Recomeço é uma ONG de proteção animal que dá uma nova chance a
+        cães e gatos abandonados.
       </p>
 
       <section class="sobre-bloco">
         <h2>Nossa missão</h2>
         <p>
           Resgatar, acolher e cuidar de animais abandonados, incentivando a
-          adoção responsável e conscientizando a comunidade sobre o respeito
-          aos animais.
+          adoção responsável e conscientizando a comunidade sobre o respeito aos
+          animais.
         </p>
       </section>
 
@@ -52,14 +60,17 @@
       <section class="sobre-bloco sobre-chamada">
         <h2>Quer ajudar?</h2>
         <p>Você pode contribuir com uma doação, adotando ou sendo voluntário.</p>
-        <a href="../index.html">Doe agora</a>
+        <a class="btn" href="../index.html">Doe agora</a>
+        <a class="btn btn-verde" href="../voluntario/index.html">Seja voluntário</a>
       </section>
     </main>
 
-    <hr />
     <footer>
       <img src="../imgs/favicon.png" alt="" />
       &copy;2026 Projeto Recomeço
     </footer>
+
+    <button id="btn-topo" aria-label="Voltar ao topo">&uarr;</button>
+    <script src="../js/main.js"></script>
   </body>
 </html>
